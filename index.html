@@ -60,8 +60,10 @@ const shorts = {
   "38": "ayt98y-K4xw",
   "39": "qEtGgbCH4tM",
   "40": "566AjTZq38Q",
+  "41": "hkBj6y2dDRE",
   "42": "zarbULSfs9c",
   "46": "yOfcRIHFRTs",
+  "48": "-basVmLny-k",
   "49": "gqaiEOKfLhg"
 };
 const byId = (id) => document.getElementById(id);
@@ -92,8 +94,8 @@ function openReel(stay) {
   frame.title = stay.name + (short ? '的 YouTube Shorts' : '的 Instagram Reel');
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.src = short
-    ? 'https://www.youtube.com/embed/' + short + '?autoplay=1&mute=1&playsinline=1&rel=0'
-    : stay.reel + 'embed/?autoplay=1&muted=1&playsinline=1';
+    ? 'https://www.youtube.com/embed/' + short + '?autoplay=1&playsinline=1&rel=0'
+    : stay.reel + 'embed/?autoplay=1&playsinline=1';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.allowFullscreen = true;
   player.append(frame);
@@ -129,7 +131,7 @@ function render() {
   const short = shorts[current.id];
   byId('original').href = short ? 'https://www.youtube.com/shorts/' + short : current.reel;
   byId('original').textContent = short ? 'YouTube Shorts' : 'Instagram · ' + current.author;
-  byId('playbackNote').textContent = short ? '直式影片會嘗試靜音自動播放。' : '這間尚未找到可在站內自動播放的 9:16 版本，可開啟上方的 Instagram Reel。';
+  byId('playbackNote').textContent = short ? '影片會嘗試以有聲模式自動播放。若畫面停在播放鍵，請點一下影片。' : '這間尚未找到可在站內自動播放的 9:16 版本，可開啟上方的 Instagram Reel。';
 }
 function savedRow(stay) {
   const row = document.createElement('li');
